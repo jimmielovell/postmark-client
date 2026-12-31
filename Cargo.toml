@@ -13,7 +13,6 @@ readme = "README.md"
 
 [dependencies]
 base64 = "0.23.1"
-blake3 = "1.8.9"
 mime_guess = "2.0.5"
 reqwest = "0.13.6"
 secrecy = "0.10.3"
@@ -22,10 +21,9 @@ serde_json = "1.0.158"
 thiserror = "2.0.28"
 tokio = { version = "1.55.1", features = ["fs"] }
 tracing = "0.1.45"
+watfoe-primitives = { git = "https://github.com/watfoe/watfoe-primitives.git", default-features = false, features = ["email", "serde"] }
 
 [dev-dependencies]
 fake = "5.1.0"
-quickcheck = "1.1.0"
-quickcheck_macros = "1.2.0"
 tokio = { version = "1.55.1", features = ["macros", "rt-multi-thread"] }
 wiremock = "0.6.5"

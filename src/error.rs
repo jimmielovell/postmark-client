@@ -49,13 +49,15 @@ pub enum ClientError {
 pub struct ParseError(String);
 
 impl ParseError {
-    pub(crate) fn new(message: impl Into<String>) -> Self {
-        Self(message.into())
-    }
-
     /// Returns the human-readable validation error message.
     #[must_use]
     pub fn as_str(&self) -> &str {
         &self.0
+    }
+}
+
+impl From<watfoe_primitives::EmailError> for ParseError {
+    fn from(err: watfoe_primitives::EmailError) -> Self {
+        Self(err.to_string())
     }
 }

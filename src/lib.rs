@@ -24,18 +24,17 @@
 //! ```
 
 mod attachment;
-mod email;
 pub mod error;
 mod outbound_email_body;
 
 pub use crate::attachment::{Attachment, AttachmentBuilder};
-pub use crate::email::Email;
 pub use crate::error::{ClientError, ParseError, StatusCode};
 pub use crate::outbound_email_body::{
     MAX_RECIPIENTS, OutboundEmailBody, OutboundEmailBodyBuilder, TrackLink,
 };
 pub use reqwest::Url;
 pub use secrecy::{ExposeSecret, SecretString};
+pub use watfoe_primitives::{Email, EmailError};
 
 use reqwest::header::{ACCEPT, CONTENT_TYPE};
 use serde::de::DeserializeOwned;
